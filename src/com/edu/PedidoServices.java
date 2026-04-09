@@ -1,0 +1,16 @@
+package com.edu;
+
+public class PedidoServices {
+    public void registrar(Pedido pedido){
+        System.out.println("Registrando pedido");
+        System.out.println("cliente: "+ pedido);
+        System.out.println("Total: "+ pedido.getTotal());
+        System.out.println("Guardando en la base de datos");
+
+
+        NotificadorMail n1 =  new NotificadorMail();
+        n1.enviar(pedido.getCorreo(), "Se ha creado un pedido para ser atendido");
+        
+
+    }
+}
